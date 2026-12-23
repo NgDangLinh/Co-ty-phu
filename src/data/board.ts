@@ -51,7 +51,7 @@ export const BOARD_TILES: Tile[] = [
   {
     index: 8,
     name: 'Buôn Ma Thuột',
-    shortName: 'BMT',
+    shortName: 'B.Ma Thuột',
     type: 'property',
     color: 'lightBlue',
     price: 100,
@@ -147,7 +147,7 @@ export const BOARD_TILES: Tile[] = [
     rent: [16, 80, 220, 600, 800, 1000],
     mortgage: 100,
   },
-  { index: 20, name: 'Bãi Đỗ Xe Miễn Phí', shortName: 'BÃI ĐỖ XE', type: 'freeParking' },
+  { index: 20, name: 'Bãi Đỗ Xe Miễn Phí', shortName: 'ĐỖ XE', type: 'freeParking' },
   {
     index: 21,
     name: 'Hội An',

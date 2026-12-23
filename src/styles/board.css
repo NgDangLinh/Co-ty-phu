@@ -11,8 +11,8 @@
   width: 100%;
   height: 100%;
   display: grid;
-  grid-template-columns: 1.45fr repeat(9, 1fr) 1.45fr;
-  grid-template-rows: 1.45fr repeat(9, 1fr) 1.45fr;
+  grid-template-columns: 1.52fr repeat(9, 1fr) 1.52fr;
+  grid-template-rows: 1.52fr repeat(9, 1fr) 1.52fr;
   gap: 2px;
   background: var(--board-border);
   border-radius: 11px;
@@ -56,7 +56,7 @@
 
 .tile-bottom .tile-band,
 .tile-top .tile-band {
-  height: 22%;
+  height: 24%;
   width: 100%;
 }
 
@@ -74,7 +74,7 @@
 
 .tile-left .tile-band,
 .tile-right .tile-band {
-  width: 22%;
+  width: 24%;
   height: 100%;
   flex-direction: column;
 }
@@ -92,22 +92,27 @@
 }
 
 .tile-name {
-  font-size: clamp(6.5px, 0.72vw, 9.5px);
-  font-weight: 700;
-  line-height: 1.12;
-  color: #1c2d27;
+  font-size: clamp(8.5px, 0.88vw, 11.5px);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #0f172a;
   word-break: break-word;
   overflow: hidden;
+  letter-spacing: -0.01em;
 }
 
 .tile-price {
-  font-size: clamp(6.5px, 0.68vw, 9px);
-  font-weight: 700;
-  color: #4f645e;
+  font-size: clamp(8px, 0.82vw, 10.5px);
+  font-weight: 800;
+  color: #0f293d;
+  background: rgba(255, 255, 255, 0.82);
+  padding: 0 3px;
+  border-radius: 4px;
+  line-height: 1.25;
 }
 
 .tile-icon {
-  font-size: clamp(12px, 1.4vw, 18px);
+  font-size: clamp(13px, 1.5vw, 20px);
   line-height: 1;
 }
 
@@ -120,11 +125,11 @@
 }
 
 .tile-corner .tile-icon {
-  font-size: clamp(16px, 2.2vw, 28px);
+  font-size: clamp(18px, 2.3vw, 30px);
 }
 
 .tile-corner .tile-name {
-  font-size: clamp(7.5px, 0.85vw, 11px);
+  font-size: clamp(8.5px, 0.92vw, 12px);
   font-weight: 800;
   text-transform: uppercase;
   margin-top: 2px;
@@ -175,26 +180,27 @@
 
 .token-layer {
   position: absolute;
-  inset: 0;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
   gap: 1px;
   pointer-events: none;
-  padding: 2px;
   z-index: 6;
 }
 
 .token-chip {
-  width: clamp(16px, 1.8vw, 23px);
-  height: clamp(16px, 1.8vw, 23px);
+  width: clamp(16px, 1.75vw, 22px);
+  height: clamp(16px, 1.75vw, 22px);
   border-radius: 999px;
   display: grid;
   place-items: center;
-  font-size: clamp(10px, 1.15vw, 13px);
-  border: 2px solid #fff;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  font-size: clamp(10px, 1.1vw, 13px);
+  border: 1.5px solid #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.38);
   transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 

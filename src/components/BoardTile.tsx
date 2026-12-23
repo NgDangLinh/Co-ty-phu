@@ -12,6 +12,8 @@ interface BoardTileProps {
   showRipple?: boolean;
   isHighlighted?: boolean;
   onClick: () => void;
+  onHover?: () => void;
+  onLeave?: () => void;
 }
 
 function getTileIcon(tile: Tile): string {
@@ -49,6 +51,8 @@ export function BoardTile({
   showRipple,
   isHighlighted,
   onClick,
+  onHover,
+  onLeave,
 }: BoardTileProps) {
   const { row, col, side } = getTileGridCoord(tile.index);
   const icon = getTileIcon(tile);
@@ -59,7 +63,7 @@ export function BoardTile({
     owner && !propertyState?.mortgaged
       ? ({
           '--owner-color': owner.token.color,
-          '--owner-tint': `${owner.token.color}26`,
+          '--owner-tint': `${owner.token.color}16`,
         } as React.CSSProperties)
       : undefined;
 
@@ -72,6 +76,8 @@ export function BoardTile({
       }`}
       style={{ gridRow: row, gridColumn: col, ...ownedStyle }}
       onClick={onClick}
+      onMouseEnter={onHover}
+      onMouseLeave={onLeave}
       title={`${tile.name}${isOwnableTile(tile) ? ` — ${formatMoney(tile.price)}` : ''}`}
     >
       {!isCorner && bandColor && (

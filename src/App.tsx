@@ -35,7 +35,7 @@ export function App() {
   const [showTrade, setShowTrade] = useState(false);
   const [showMyProps, setShowMyProps] = useState(false);
   const [showLog, setShowLog] = useState(false);
-  const [viewMode, setViewMode] = useState<'3d' | '2d'>('3d');
+  const [viewMode, setViewMode] = useState<'3d' | '2d'>('2d');
   const [muted, setMuted] = useState(() => sound.isMuted());
   const [speed, setSpeed] = useState<GameSpeed>('normal');
   const [fxEnabled, setFxEnabled] = useState<boolean>(true);
