@@ -1,0 +1,595 @@
+/* ==========================================
+   Business Tour (Steam) Style Redesign Layer
+   ========================================== */
+
+/* Sunny drifting clouds backdrop */
+.bt-sky-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.35) 0%, transparent 40%),
+    radial-gradient(circle at 82% 85%, rgba(125, 240, 255, 0.25) 0%, transparent 45%);
+}
+
+.bt-cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  filter: blur(1px);
+  animation: btCloudFloat 42s linear infinite;
+}
+
+.bt-cloud::before,
+.bt-cloud::after {
+  content: '';
+  position: absolute;
+  background: inherit;
+  border-radius: 999px;
+}
+
+.bt-cloud.c1 {
+  width: 170px;
+  height: 46px;
+  top: 12%;
+  left: -180px;
+  animation-duration: 46s;
+}
+.bt-cloud.c1::before {
+  width: 72px;
+  height: 62px;
+  top: -28px;
+  left: 28px;
+}
+.bt-cloud.c1::after {
+  width: 58px;
+  height: 50px;
+  top: -20px;
+  left: 84px;
+}
+
+.bt-cloud.c2 {
+  width: 210px;
+  height: 54px;
+  top: 58%;
+  left: -240px;
+  opacity: 0.42;
+  animation-duration: 58s;
+  animation-delay: -18s;
+}
+.bt-cloud.c2::before {
+  width: 90px;
+  height: 76px;
+  top: -34px;
+  left: 36px;
+}
+.bt-cloud.c2::after {
+  width: 68px;
+  height: 58px;
+  top: -24px;
+  left: 112px;
+}
+
+.bt-cloud.c3 {
+  width: 140px;
+  height: 38px;
+  top: 82%;
+  left: -160px;
+  opacity: 0.36;
+  animation-duration: 52s;
+  animation-delay: -32s;
+}
+.bt-cloud.c3::before {
+  width: 58px;
+  height: 50px;
+  top: -22px;
+  left: 24px;
+}
+.bt-cloud.c3::after {
+  width: 46px;
+  height: 42px;
+  top: -16px;
+  left: 68px;
+}
+
+@keyframes btCloudFloat {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(100vw + 420px));
+  }
+}
+
+/* Override chunky 3D glossy buttons globally */
+.btn {
+  border-radius: 14px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  transition: transform 0.09s ease, box-shadow 0.09s ease, filter 0.14s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #ffe066 0%, #ffb703 100%);
+  color: #4d2600;
+  border: 2px solid #fff3c4;
+  box-shadow: 0 4px 0 #c97f00, 0 8px 18px rgba(180, 100, 0, 0.28);
+}
+.btn-primary:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #c97f00;
+}
+
+.btn-emerald {
+  background: linear-gradient(180deg, #34e095 0%, #10b970 100%);
+  color: #ffffff;
+  border: 2px solid #a7f3d0;
+  box-shadow: 0 4px 0 #0b8451, 0 8px 18px rgba(16, 185, 112, 0.3);
+}
+.btn-emerald:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #0b8451;
+}
+
+.btn-danger {
+  background: linear-gradient(180deg, #ff6b81 0%, #e11d48 100%);
+  color: #ffffff;
+  border: 2px solid #fecdd3;
+  box-shadow: 0 4px 0 #a31233, 0 8px 18px rgba(225, 29, 72, 0.28);
+}
+.btn-danger:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #a31233;
+}
+
+.btn-blue {
+  background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
+  color: #ffffff;
+  border: 2px solid #bfdbfe;
+  box-shadow: 0 4px 0 #1e40af, 0 8px 18px rgba(37, 99, 235, 0.28);
+}
+.btn-blue:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #1e40af;
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.92);
+  color: #1a4361;
+  border: 2px solid #d5e8f7;
+  box-shadow: 0 3px 0 #bdd8ee;
+}
+.btn-ghost:hover:not(:disabled) {
+  background: #ffffff;
+}
+.btn-ghost:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #bdd8ee;
+}
+
+/* Main Business Tour Stage with 4-corner player cards */
+.bt-stage {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 82px);
+  gap: 10px;
+}
+
+.bt-board-perspective {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1300px;
+  padding: 4px 0 8px;
+}
+
+.bt-board-3d {
+  width: min(100%, 710px, calc(100vh - 150px));
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+  transform-origin: center center;
+}
+
+.bt-board-3d.mode-3d {
+  transform: rotateX(17deg);
+}
+
+.bt-board-3d.mode-2d {
+  transform: rotateX(0deg);
+}
+
+/* 3D Acrylic / Wooden Tabletop Slab */
+.bt-board-3d .board-wrapper {
+  width: 100%;
+  padding: 8px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #ffffff 0%, #e7f4fc 100%);
+  box-shadow:
+    0 12px 0 #1f5f8b,
+    0 16px 0 #16486b,
+    0 34px 55px rgba(8, 42, 72, 0.42);
+}
+
+.bt-board-3d.mode-2d .board-wrapper {
+  box-shadow:
+    0 8px 0 #1f5f8b,
+    0 22px 42px rgba(8, 42, 72, 0.32);
+}
+
+.bt-board-3d .board-grid {
+  border-radius: 14px;
+  background: #c9e1f0;
+  gap: 2.5px;
+}
+
+/* Bright Business Tour Tiles */
+.bt-board-3d .tile {
+  background: #ffffff;
+  border-radius: 5px;
+}
+
+.bt-board-3d .tile.tile-corner {
+  background: linear-gradient(145deg, #fff9e6, #ffeec2);
+}
+
+.bt-board-3d .tile.bt-owned {
+  box-shadow: inset 0 0 0 2px var(--owner-color, #2563eb);
+  background: var(--owner-tint, #eff6ff);
+  animation: btBuyFlash 0.55s ease-out;
+}
+
+@keyframes btBuyFlash {
+  0% {
+    filter: brightness(1.45);
+    transform: scale(1.04);
+  }
+  100% {
+    filter: brightness(1);
+    transform: scale(1);
+  }
+}
+
+.bt-owner-ribbon {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.28);
+  z-index: 4;
+}
+
+/* Cute 3D-feel mini buildings with drop bounce */
+.fx-enabled .house-pip,
+.fx-enabled .hotel-pip {
+  animation: btBuildingDrop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bt-board-3d .house-pip {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #4ade80, #16a34a);
+  border: 1px solid #0d5c2b;
+  box-shadow: 0 2px 0 #0b4f24;
+}
+
+.bt-board-3d .hotel-pip {
+  width: 13px;
+  height: 10px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #ff6b6b, #dc2626);
+  border: 1px solid #7f1d1d;
+  box-shadow: 0 2px 0 #7f1d1d;
+}
+
+@keyframes btBuildingDrop {
+  0% {
+    transform: translateY(-18px) scale(0.7);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(2px) scale(1.18, 0.85);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+    opacity: 1;
+  }
+}
+
+/* Bright Sky-Blue Board Center */
+.bt-board-3d .board-center {
+  background:
+    radial-gradient(circle at 50% 42%, #f4fbff 0%, #c8ecff 60%, #a5dcf9 100%);
+  border-radius: 10px;
+}
+
+.bt-board-3d .center-title {
+  background: linear-gradient(180deg, #ff5f40 0%, #d92626 100%);
+  border: 3px solid #ffe694;
+  border-radius: 14px;
+  box-shadow: 0 5px 0 #991b1b, 0 10px 22px rgba(153, 27, 27, 0.28);
+  padding: 7px 20px;
+}
+
+.bt-board-3d .center-subtitle {
+  color: #165a8a;
+  font-weight: 800;
+}
+
+.bt-board-3d .deck-card {
+  border-radius: 14px;
+  border: 3px solid #ffffff;
+  transform: rotate(-3deg);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.16), 0 10px 18px rgba(15, 76, 129, 0.2);
+}
+
+.bt-board-3d .deck-card.deck-community {
+  transform: rotate(3deg);
+}
+
+.bt-board-3d .center-status {
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid #d5eaf7;
+  color: #14364e;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(15, 76, 129, 0.12);
+}
+
+.bt-board-3d .bank-supply {
+  color: #165a8a;
+}
+
+/* 4-Corner Player HUD */
+.bt-corner-card {
+  position: fixed;
+  width: 224px;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 18px;
+  border: 3px solid #ffffff;
+  box-shadow: 0 10px 24px rgba(8, 42, 72, 0.25);
+  overflow: hidden;
+  z-index: 15;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bt-corner-card.corner-0 {
+  top: 74px;
+  left: 16px;
+}
+.bt-corner-card.corner-1 {
+  top: 74px;
+  right: 16px;
+}
+.bt-corner-card.corner-2 {
+  bottom: 16px;
+  left: 16px;
+}
+.bt-corner-card.corner-3 {
+  bottom: 16px;
+  right: 16px;
+}
+
+.bt-corner-card.active {
+  transform: scale(1.04);
+  border-color: #ffbe26;
+  box-shadow:
+    0 0 0 4px rgba(255, 190, 38, 0.5),
+    0 14px 30px rgba(8, 42, 72, 0.34);
+}
+
+.bt-corner-card.bankrupt {
+  opacity: 0.52;
+  filter: grayscale(0.7);
+}
+
+.bt-corner-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  color: #ffffff;
+}
+
+.bt-corner-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+  border: 2.5px solid #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  flex-shrink: 0;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+.bt-corner-name {
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.bt-corner-body {
+  padding: 8px 10px 9px;
+  color: #163245;
+}
+
+.bt-coin-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.bt-coin-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 16px;
+  font-weight: 900;
+  color: #15803d;
+}
+
+.bt-turn-tag {
+  font-size: 10px;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffe066, #f59e0b);
+  color: #5c3100;
+  animation: btBounceTag 1s ease-in-out infinite;
+}
+
+@keyframes btBounceTag {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+/* Floating horizontal Action Bar below the board */
+.bt-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 9px 14px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  box-shadow: 0 10px 26px rgba(8, 42, 72, 0.26);
+  z-index: 18;
+}
+
+.bt-action-bar .btn {
+  padding: 9px 18px;
+  font-size: 13px;
+}
+
+.bt-action-bar .bt-roll-btn {
+  padding: 10px 24px;
+  font-size: 14px;
+}
+
+/* Collapsible Game Log Drawer */
+.bt-log-drawer {
+  position: fixed;
+  top: 66px;
+  right: 14px;
+  width: min(320px, calc(100vw - 28px));
+  max-height: calc(100vh - 90px);
+  background: rgba(255, 255, 255, 0.97);
+  border: 3px solid #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 18px 44px rgba(8, 42, 72, 0.36);
+  padding: 12px;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  animation: btDrawerIn 0.2s ease-out;
+}
+
+.bt-log-drawer .panel-title {
+  color: #16486b;
+}
+
+.bt-log-drawer .log-item {
+  background: #f0f7fc;
+  color: #163245;
+}
+
+@keyframes btDrawerIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Coin burst overlay particles */
+.bt-coin-burst {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;
+  z-index: 160;
+}
+
+.bt-flying-coin {
+  position: absolute;
+  font-size: 20px;
+  animation: btCoinFly 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes btCoinFly {
+  0% {
+    transform: translate(0, 0) scale(0.5);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+    transform: translate(calc(var(--dx) * 0.35), calc(var(--dy) * 0.35 - 16px)) scale(1.1);
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(0.75);
+    opacity: 0;
+  }
+}
+
+/* Responsive fallback for narrow screens: cards flow nicely in a grid */
+@media (max-width: 1180px) {
+  .bt-corner-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+    max-width: 720px;
+  }
+  .bt-corner-card {
+    position: static;
+    width: 100%;
+  }
+  .bt-board-3d.mode-3d {
+    transform: rotateX(10deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .bt-corner-grid {
+    grid-template-columns: 1fr;
+  }
+  .bt-action-bar {
+    border-radius: 18px;
+  }
+}
+
+/* Setup Screen sunny sync */
+.setup-screen {
+  position: relative;
+  z-index: 2;
+}
+
+.setup-card {
+  border: 4px solid #ffffff;
+  box-shadow: 0 22px 52px rgba(8, 42, 72, 0.34);
+}
